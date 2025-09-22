@@ -1,0 +1,16 @@
+import Avatar from "./Avatar.jsx";
+
+export default function ListItem(){
+    return(
+        <div className="bg-blue-300 h-16 max-h-16border border-gray-400 rounded-md flex flex-row items-center p-3 m-2 flex-0">
+        <Avatar/>
+            <div className="mx-5 flex-1"> 
+                <p className="font-inter font-semibold text-base">Name</p>
+                <p className="font-inter text-xs text-gray-500" > Message</p>
+            </div>
+            <div className="rounded-full bg-blue-900 size-[25px] flex items-center justify-center ">
+            <p className="text-white font-inter font-bold text-xs">10</p>
+            </div>
+        </div>
+    );
+}
