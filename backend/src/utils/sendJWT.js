@@ -1,6 +1,6 @@
 const JWT=require('jsonwebtoken');
 
-async function sendJWT(req,res){
+async function sendJWT(req,res,next){
     const payload={
         username:req.user.username,
         email:req.user.email,
@@ -17,7 +17,7 @@ async function sendJWT(req,res){
             sameSite:'lax'
         })
 
-        res.status(200).json({message:"Authentication Successfull"});
+        next();
 
     }catch(err){
         console.log(`Error while signing JWT ${err}`);

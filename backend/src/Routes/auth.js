@@ -13,11 +13,15 @@ const FRONTEND_PORT=process.env.FRONTEND_PORT;
 
 router.post('/signup',signup,(req,res)=>{res.status(200).json({message:"signup successfull"})});
 
-router.post('/login',login,sendJWT);
+router.post('/login',login,sendJWT,(req,res)=>{
+        res.status(200).json({message:"Authentication Successfull"});
+});
 
 router.get('/google',passport.authenticate('google',{scope:['profile','email']}));
 
-router.get('/google/redirect',passport.authenticate('google',{session:false}),sendJWT);
+router.get('/google/redirect',passport.authenticate('google',{session:false}),sendJWT,(req,res)=>{
+    res.status(200).redirect("http://localhost:5173/home");
+});
 
 router.post('/logout',logout);
 
