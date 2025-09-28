@@ -1,7 +1,48 @@
 import GoogleButton from "../Components/GoogleButton.jsx";
 import Logo from "../assets/Logo.svg";
+import {useNavigate} from "react-router-dom";
+
+
+
 
 export default function Login(){
+
+    //has to be within component and not in normal function
+const navigate=useNavigate();
+
+function handleSubmit(e){
+
+    const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
+    e.preventDefault();
+    const formData=new FormData(e.target);
+    fetch(`http://localhost:3000/auth/login`,
+        {
+            method:'POST',
+            credentials:'include',
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                email:formData.get('email'),
+                password:formData.get('password')
+            })
+        }).then(
+            (res)=>{
+                if(res.ok){
+                    navigate('/home')
+                }
+            }
+        ).catch(
+            (err)=>{
+                console.log(err)
+            }
+        )
+}
+
+
+
+
+
+
+
     return(
         <div className="flex flex-col items-center justify-center h-screen bg-[#E2EDF5]">
         {/*container containing the entire page */}
@@ -13,9 +54,9 @@ export default function Login(){
             <div className="flex flex-col items-center w-[80%] max-w-[500px] justify-center">
 
                 {/*wraps the classic login page containing email and password,along with a submit button*/}
-                <form className="flex flex-col items-center justify-center gap-3 m-2 w-[80%] max-w-[500px]">
-                    <input className="input validator w-full" type="email" required placeholder="mail@site.com" />
-                    <input type="password" className="input w-full" required placeholder="Password" />
+                <form className="flex flex-col items-center justify-center gap-3 m-2 w-[80%] max-w-[500px]"  onSubmit={handleSubmit} >
+                    <input className="input validator w-full" type="email" name="email" required placeholder="mail@site.com" />
+                    <input type="password" className="input w-full" name="password" required placeholder="Password" />
                     <input type="submit" value="Submit" className="btn w-full bg-blue-500" />
                 </form>
 
