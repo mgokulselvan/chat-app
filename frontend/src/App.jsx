@@ -4,7 +4,6 @@ import Home from "./Pages/Home.jsx";
 import {BrowserRouter,Route,Routes} from 'react-router-dom';
 import ProtectedRoute from "./utils/ProtectedRoute.jsx";
 import RedirectRoute from "./utils/RedirectRoute.jsx";
-import verifyOTP from "./Components/verifyOTP.jsx";
 
 import {createContext,useState} from 'react';
 
@@ -21,9 +20,7 @@ export function App(){
                 <BrowserRouter>
                     <Routes>
                         <Route path="/login" index element=<RedirectRoute><Login/></RedirectRoute>/>
-                        <Route path="/signup" element=<RedirectRoute><Registration/></RedirectRoute>>
-                            <Route path="verifyotp" element=<verifyOTP/>/>
-                        </Route>
+                        <Route path="/signup" element=<RedirectRoute><Registration/></RedirectRoute>/>/>
                         <Route path="/home" element=<ProtectedRoute><Home/></ProtectedRoute>/>
                     </Routes>
                 </BrowserRouter>

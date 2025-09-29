@@ -3,6 +3,7 @@ const User=require('../DB/User.js');
 
 async function verifyOTP(req,res,next){
     const email=req.body.email;
+    const otp=req.body.otp;
     try{
 
         if(!email){
@@ -14,7 +15,7 @@ async function verifyOTP(req,res,next){
                 res.status(400).json({message:"User is already verified"});
             }else{
 
-                const otpVresults=bcrypt.compare(email,user.email);
+                const otpVresults= await bcrypt.compare(otp,user.OTP.hashedOTP);
                 if(otpVresults){
                     if((Date.now()-user.OTP.createdAt)/(1000*60)>5){
                         res.status(400).json({message:"OTP is invalid,please sign in again"});
