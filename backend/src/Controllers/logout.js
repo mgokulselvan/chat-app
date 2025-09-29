@@ -1,5 +1,6 @@
 function logout(req,res){
     try{
+        //set the token cookie (where our JWT token was present) to empty
         res.cookie("token","",{
             httpOnly:true,
             maxAge:0,

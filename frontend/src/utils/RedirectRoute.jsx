@@ -25,6 +25,7 @@ const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
             )
     },[]);
 
+    //redirects the user to home if authorised, else to the child which this component is wrapped around in the route
 
     if(loading){
         return(<h1>Loading</h1>)

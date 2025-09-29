@@ -1,6 +1,7 @@
 const JWT=require('jsonwebtoken');
 
 async function sendJWT(req,res,next){
+
     const payload={
         username:req.user.username,
         email:req.user.email,
@@ -10,6 +11,7 @@ async function sendJWT(req,res,next){
     const JWT_SECRET=process.env.JWT_SECRET;
     try{
         const token=JWT.sign(payload,JWT_SECRET,{expiresIn:"1d"});
+        //storing the JWT token in the token cookie 
         res.cookie("token",token,{
             httpOnly:true,
             secure:false,

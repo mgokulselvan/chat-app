@@ -71,6 +71,9 @@ function handleSubmit(e){
     return(
         <div className="flex flex-col items-center justify-center h-screen bg-[#E2EDF5]">
         {/*container containing the entire page */}
+        {/*Disabling form elements makes it so that the details arent sent to the function on submit*/}
+        {/*so Making it readOnlly when waiting for the OTP and enabling the OTP box*/}
+        {/*if not waiting for OTP,make all the form elements editable and hiding the otp element*/}
 
             {/*logo*/}
             <img src={Logo} className="size-[100px]"></img>
@@ -83,6 +86,7 @@ function handleSubmit(e){
                     <input className="input validator w-full" type="email" required placeholder="mail@site.com" name="email" readOnly={isSecondStage} />
                     <input type="password" className="input w-full" required placeholder="Password" name="password" readOnly={isSecondStage} />
 
+                    {/*OTP box*/}
                     <input type="text" name="otp" placeholder="Your OTP..." className={`input m-3 w-[80%] ${!isSecondStage?"hidden":""}` } />
 
                     <input type="submit" value="Submit" className="btn w-full bg-blue-500" />

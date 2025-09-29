@@ -9,8 +9,10 @@ const googleCallbackURL=process.env.GOOGLE_CALLBACK_URL;
 
 
 passport.use(new googleStrategy({
+    //required to get data from google
     clientID:googleClientID,
     clientSecret:googleClientSecret,
+    //where google redirects after the consent screen
     callbackURL:googleCallbackURL
 },async function(accessToken,refreshToken,profile,done){
     try{

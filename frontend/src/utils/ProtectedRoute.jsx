@@ -9,6 +9,7 @@ export default function ProtectedRoute({children}){
     const [loading,setLoading]=useState(true);
 
     const {isAuthorised,setIsAuthorised}=useContext(authContext);
+    //redirects the user to login if not authorised, else to the child which this component is wrapped around in the route
     useEffect(()=>{
         fetch(`${BACKEND_URL}/auth/verifyauth`,
             {

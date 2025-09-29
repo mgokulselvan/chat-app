@@ -13,7 +13,10 @@ const navigate=useNavigate();
 function handleSubmit(e){
 
     const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
+    //preventing refresh
     e.preventDefault();
+
+    //so that we can use .get
     const formData=new FormData(e.target);
     fetch(`http://localhost:3000/auth/login`,
         {
@@ -26,6 +29,7 @@ function handleSubmit(e){
             })
         }).then(
             (res)=>{
+                //if logged in, redirect to home
                 if(res.ok){
                     navigate('/home')
                 }

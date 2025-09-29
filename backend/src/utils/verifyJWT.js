@@ -4,6 +4,7 @@ async function verifyJWT(req,res,next){
     try{
 
         const token=req.cookies.token;
+        //if token not in the cookies
         if(!token){
             res.status(400).json({message:"Token not available"});
         }else{
@@ -13,6 +14,7 @@ async function verifyJWT(req,res,next){
             }catch(err){
                 res.status(400).json({message:"Invalid JWT Token"})
             }
+            //mounting the payload(containing of user's info to the request object)
             req.user=payload;
             next();
         }

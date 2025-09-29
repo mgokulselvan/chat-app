@@ -32,6 +32,7 @@ export default function Sidebar(){
                     <img src={SettingsIcon} height="40px" width="40px" className="bg-gray-300 hover:bg-gray-400 p-2 rounded-full"></img>
                 </button>
             </div>
+        {/*Logout button*/}
         <button className="btn btn-error btn-square" onClick={handleclick}>Logout</button>
         </div>
     );
