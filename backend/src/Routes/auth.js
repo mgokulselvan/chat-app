@@ -6,12 +6,17 @@ const login=require('../Controllers/login.js');
 const sendJWT=require('../utils/sendJWT.js');
 const logout=require('../Controllers/logout.js');
 const verifyAuth=require('../utils/verifyAuth.js');
+const sendOTP=require('../utils/sendOTP.js');
+const verifyOTP=require('../utils/verifyOTP.js');
+
 require('../utils/googleStrategy.js');
 
 const FRONTEND_PORT=process.env.FRONTEND_PORT;
 
 
-router.post('/signup',signup,(req,res)=>{res.status(200).json({message:"signup successfull"})});
+router.post('/signup',signup,sendOTP);
+
+router.post('/verifyOTP',verifyOTP)
 
 router.post('/login',login,sendJWT,(req,res)=>{
         res.status(200).json({message:"Authentication Successfull"});

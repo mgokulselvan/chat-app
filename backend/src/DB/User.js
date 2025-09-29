@@ -6,7 +6,12 @@ const userSchema=new Schema({
     username:{type:String,required:true},
     email:{type:String,required:true,unique:true},
     password:{type:String,required: function(){ return(!this.googleID)}},//no arrow function allowed
-    googleID:{type:String,unique:function(){return(!this.password)}}
+    verified:{type:Boolean,required:function(){return(!this.googleID)}},
+    googleID:{type:String},
+    OTP:{
+        hashedOTP:{type:String,required:function(){return(!this.googleID)},default:"00000"},
+        createdAt:{type:Date,default:Date.now()}
+    }
 })
 
 //makes a collection named 'users'

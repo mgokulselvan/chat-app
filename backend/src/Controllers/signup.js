@@ -13,7 +13,12 @@ async function signup(req,res,next){
         //searching if user already exists in db
         const user=await User.findOne({email});
         if(user){
-            res.status(400).json({message:"User already exists"});
+            if(user.verified){
+                res.status(400).json({message:"User already exists"});
+            }else{
+                await User.deleteOne({_id:user._id});
+                res.status(400).json({message:"User isnt verified,please signIn again"})
+            }
         }else{
 
             //creating new user
@@ -23,7 +28,8 @@ async function signup(req,res,next){
             const newUser= new User({
                 email,
                 username,
-                password:hashedpass
+                password:hashedpass,
+                verified:false
             })
             //saving user to db
             const savedUser=await newUser.save();
