@@ -1,6 +1,6 @@
 import GoogleButton from "../Components/GoogleButton.jsx";
 import Logo from "../assets/Logo.svg";
-import {useNavigate} from "react-router-dom";
+import {useNavigate,Link} from "react-router-dom";
 
 
 
@@ -64,7 +64,7 @@ function handleSubmit(e){
                 <div className="divider">OR</div>
                 {/*//for continuing the registration/login using google Oauth*/}
                 <GoogleButton/>
-
+                <Link to="/signup" className="link link-primary">Dont have an Account? Signup</Link>
             </div>
         </div>
     );

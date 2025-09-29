@@ -7,7 +7,7 @@ const userSchema=new Schema({
     email:{type:String,required:true,unique:true},
     password:{type:String,required: function(){ return(!this.googleID)}},//no arrow function allowed
     verified:{type:Boolean,required:function(){return(!this.googleID)}},
-    googleID:{type:String},
+    googleID:{type:String, unique: true, sparse: true },
     OTP:{
         hashedOTP:{type:String,required:function(){return(!this.googleID)},default:"00000"},
         createdAt:{type:Date,default:Date.now()}
