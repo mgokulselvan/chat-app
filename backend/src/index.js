@@ -1,10 +1,16 @@
 const express=require('express');
 const cors=require('cors');
 const cookieParser=require('cookie-parser');
+const socketio=require('socket.io');
+const http=require('http');
 
 const authRoutes=require('./Routes/auth.js');
 
 const app=express();
+const server=http.createServer(app);
+const io=new socketio.Server(server);
+
+
 
 //to access all data in environment variable
 require('dotenv').config();
@@ -32,7 +38,7 @@ app.use('/auth',authRoutes);
 
 //exposing the server to a port
 const PORT=process.env.PORT;
-app.listen(PORT,()=>{
+server.listen(PORT,()=>{
     console.log(`Server running on port ${PORT}`);
 
     //establishing connection with the database
