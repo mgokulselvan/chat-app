@@ -1,12 +1,15 @@
 import Avatar from "./Avatar.jsx";
 import SettingsIcon from "../assets/Settings.svg";
 import {useNavigate} from "react-router-dom";
+import {useContext} from "react";
+import {userContext} from "../utils/ContextsProvider.jsx";
 
 export default function Sidebar(){
 
+    const {myInfoRef} = useContext(userContext);
     const navigate=useNavigate();
 
-    function handleclick(){
+    function logout(){
         fetch("http://localhost:3000/auth/logout",
             {
                 method:"POST",
@@ -21,7 +24,7 @@ export default function Sidebar(){
         {/*for your profile*/}
             <div className="tooltip tooltip-right" data-tip="Profile">
                 <button className="cursor-pointer">
-                    <Avatar/>
+                    <Avatar initials={myInfoRef.current?.username[0]} />
                 </button>
             </div>
 
@@ -33,7 +36,7 @@ export default function Sidebar(){
                 </button>
             </div>
         {/*Logout button*/}
-        <button className="btn btn-error btn-square" onClick={handleclick}>Logout</button>
+        <button className="btn btn-error btn-square" onClick={logout}>Logout</button>
         </div>
     );
 }

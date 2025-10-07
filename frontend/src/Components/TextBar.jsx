@@ -12,7 +12,7 @@ export default function TextBar(){
 
         const content = messageRef.current.value;
         const sender = socketRef.current.usrID; // or userRef.current.id
-        const receiver = selectedContact; //id of the user according to DB
+        const receiver = selectedContact._id; //id of the user according to DB
         const message = { 
             content : content,
             sender : sender,
@@ -36,10 +36,11 @@ export default function TextBar(){
                 <img src={sendButton}></img>
             </button>
 
-        {/*paper clip(for files and media, etc)*/}
+        {/*paper clip(for files and media, etc)
               <button className="btn btn-lg btn-circle btn-primary p-2 ">
                 <img src={paperclip} ></img>
             </button>
+        */}
         </div>
 
     )

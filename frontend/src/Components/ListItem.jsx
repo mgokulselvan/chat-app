@@ -4,14 +4,14 @@ import {userContext} from "../utils/ContextsProvider.jsx";
 
 export default function ListItem({user}){
 
-    const {setSelectedContact}=useContext(userContext);
+    const {setSelectedContact, selectedContact}=useContext(userContext);
 
     return(
 
-        <div className="bg-blue-300 hover:bg-blue-400 h-16 max-h-16border border-gray-400 rounded-md flex flex-row items-center p-3 m-1 flex-0 cursor-pointer" onClick={()=>{setSelectedContact( user?._id )}} >
+        <div className="bg-blue-300 hover:bg-blue-400 h-16 max-h-16border border-gray-400 rounded-md flex flex-row items-center p-3 m-1 flex-0 cursor-pointer" onClick={()=>{setSelectedContact( user)}} >
 
         {/*the other user's profile*/}
-            <Avatar/>
+            <Avatar initials = {user?.username[0]}/>
 
         {/*their name , and the most recent text they sent*/}
             <div className="mx-4 flex-1"> 

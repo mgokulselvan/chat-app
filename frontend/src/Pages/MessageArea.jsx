@@ -10,7 +10,7 @@ export default function MessageArea(){
     useEffect(()=>{
 
         if(selectedContact){
-            fetch(`http://localhost:3000/api/fetchMessages/${selectedContact}`,
+            fetch(`http://localhost:3000/api/fetchMessages/${selectedContact._id}`,
                 {
                     method:"GET",
                     credentials:"include"
@@ -18,7 +18,6 @@ export default function MessageArea(){
                 .then((data)=>{
                     data.json()
                         .then((messages)=>{
-                            console.log(messages)
                             setMessages(messages);
                         })
                 })

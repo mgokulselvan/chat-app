@@ -67,7 +67,6 @@ router.get('/fetchContacts',
     async (req,res)=>{
         //const Contacts = await Contact.findOne({userID:req.user.id},{'Contacts.contact':1})
         const ContactsDoc = await Contact.findOne({userID:req.user.id}).populate('Contacts.contactID');
-        console.log(ContactsDoc)
         res.status(200).json(ContactsDoc.Contacts);
     }
 )

@@ -38,7 +38,8 @@ export default function Home(){
                     socketRef.current = io("http://localhost:3000",{auth:{usrID:myInfoRef.current.id},withCredentials:true});
                     socketRef.current.usrID=myInfoRef.current.id;
 
-                    socketRef.current.on("connect",()=>{console.log("Connected",socketRef.current.id)})//cant get usrID using socket in frontend
+                    //nothing is being done on connect
+                    socketRef.current.on("connect",()=>{})//cant get usrID using socket in frontend
 
 
                     socketRef.current.on("receive-message",handleReceive);

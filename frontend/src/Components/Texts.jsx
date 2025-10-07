@@ -12,10 +12,10 @@ export default function Texts(){
 
         {
             messages.filter((message)=>{
-                if(selectedContact !==socketRef.current.usrID){
-                return ((message.sender === selectedContact || message.receiver === selectedContact)&& !(message.sender === selectedContact && message.receiver === selectedContact))//XOR
+                if(selectedContact._id.toString() !==socketRef.current.usrID.toString()){
+                return ((message.sender.toString() === selectedContact._id.toString() || message.receiver.toString() === selectedContact._id.toString())&& !(message.sender.toString() === selectedContact._id .toString()&& message.receiver.toString() === selectedContact._id.toString()))//XOR
                 }else{
-                    return message.sender === selectedContact && message.receiver === selectedContact
+                    return message.sender.toString() === selectedContact._id.toString() && message.receiver.toString() === selectedContact._id.toString()
                 }
             }).map(
                 (message)=>{

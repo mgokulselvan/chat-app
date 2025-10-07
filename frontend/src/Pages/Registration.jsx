@@ -49,7 +49,6 @@ function handleSubmit(e){
             })
         }).then(
             (res)=>{
-                console.log(res)
                 if(res.ok){
                     //SHOW OTP BOX AND DISABLE EVERYTHING ELSE
                     setIsSecondStage(true);
