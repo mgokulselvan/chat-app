@@ -4,6 +4,7 @@ import Home from "./Pages/Home.jsx";
 import {BrowserRouter,Route,Routes} from 'react-router-dom';
 import ProtectedRoute from "./utils/ProtectedRoute.jsx";
 import RedirectRoute from "./utils/RedirectRoute.jsx";
+import ContextsProvider from "./utils/ContextsProvider.jsx";
 
 import {createContext,useState} from 'react';
 
@@ -17,13 +18,19 @@ export function App(){
     return(
         <div className="relative">
             <authContext.Provider value={{isAuthorised,setIsAuthorised}}>
-                <BrowserRouter>
-                    <Routes>
-                        <Route path="/login" index element=<RedirectRoute><Login/></RedirectRoute>/>
-                        <Route path="/signup" element=<RedirectRoute><Registration/></RedirectRoute>/>/>
-                        <Route path="/home" element=<ProtectedRoute><Home/></ProtectedRoute>/>
-                    </Routes>
-                </BrowserRouter>
+                <ContextsProvider>
+                    <BrowserRouter>
+                        <Routes>
+        
+                            <Route path="/login" index element=<RedirectRoute><Login/></RedirectRoute>/>
+
+                            <Route path="/signup" element=<RedirectRoute><Registration/></RedirectRoute>/>
+
+                            <Route path="/home" element=<ProtectedRoute><Home/></ProtectedRoute>/>
+
+                        </Routes>
+                    </BrowserRouter>
+                </ContextsProvider>
             </authContext.Provider>
         </div>
     );

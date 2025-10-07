@@ -1,13 +1,70 @@
+import { useState, useEffect, useContext} from "react";
+import {io} from "socket.io-client";
 import Sidebar from "../Components/Sidebar.jsx";
 import ContactList from "../Components/ContactList.jsx";
 import MessageArea from "./MessageArea.jsx";
+import {userContext} from "../utils/ContextsProvider.jsx";
+import SelectNewUser from "../Components/SelectNewUser.jsx";
 
 export default function Home(){
+
+    const [contactWinOpen,setContactWinOpen] = useState(true);
+
+    const { myInfoRef, socketRef,messages, setMessages } = useContext(userContext);
+
+    function handleReceive(message){
+
+        setMessages(
+            (prevMsgs)=>{
+                return [...prevMsgs,message]
+            }
+        )
+    }
+
+
+    useEffect(
+        ()=>{
+
+            fetch('http://localhost:3000/api/me',{
+                method:"GET",
+                credentials:"include"
+            })
+            .then(
+
+                async (usrData)=>{
+                myInfoRef.current = await usrData.json();
+
+                //connecting to socket with custom ID called usrID, same as the id in mongoDB
+                socketRef.current = io("http://localhost:3000",{auth:{usrID:myInfoRef.current.id},withCredentials:true});
+                    socketRef.current.usrID=myInfoRef.current.id;
+
+                socketRef.current.on("connect",()=>{console.log("Connected",socketRef.current.id)})//cant get usrID using socket in frontend
+
+
+                socketRef.current.on("receive-message",handleReceive);
+
+            }
+            ).catch(
+
+                (err)=>{
+                    console.log("Error fetching user data",err)
+                }
+            )
+
+            return ()=>{
+                socketRef.current?.disconnect();
+                socketRef.current?.off("receive-message",handleReceive);
+            }
+        },
+        []//Runs only once on mount, and not during any rerenders
+    )
+
+
 
     return(
         <div className="flex flex-row max-w-screen overflow-x-clip ">{/*Covers the entire Home*/}
             <Sidebar/>
-            <ContactList/>
+            {contactWinOpen?<SelectNewUser setContactWinOpen={setContactWinOpen}/> : <ContactList setContactWinOpen={setContactWinOpen} />}
             <MessageArea/>
         </div>
     );

@@ -5,7 +5,7 @@ export default function chatBubble(props){
         return(
         <div className="chat chat-end">
           <div className="chat-bubble">
-            Im sending  
+            {props.content}
           </div>
         </div>
         );
@@ -14,7 +14,7 @@ export default function chatBubble(props){
         return(
             <div className="chat chat-start">
               <div className="chat-bubble">
-            Im receiving
+            {props.content}
               </div>
             </div>
         )
