@@ -6,6 +6,7 @@ const http=require('http');
 const verifyJWTInSocket=require('./utils/verifyJWTInSocket.js');
 const Contact = require("./DB/Contact.js");
 const User = require("./DB/User.js");
+const Message = require("./DB/Message.js");
 
 const authRoutes=require('./Routes/auth.js');
 const utilRoutes=require('./Routes/utils.js');
@@ -76,44 +77,44 @@ io.on("connection",(socket)=>{
 /*
     socket.on("add-contact",async (data)=>{
 
-        const existingUser = await User.findOne({email:/*HERERERERERERE});
-        if(!existingUser){
-            return//DO SOMETHINGGGG HEREEEE
-        }
-
-        const usrContacts= await Contact.findOne({userID:socket.user.id});//getting all the contacts of that user
-        const existingContact= usrContacts.Contacts.find(contactDoc=>contactDoc.contact.toString()===/*HERERERERER.toString())//normal JS function
-        if(!existingContact){
-
-            usrContacts.Contacts.push(
-                {
-                    contact:/*HERERERERERERER/,
-                }
-            )
-
-        }
-        await usrContacts.save();
 
     })
 */
 
     socket.on("send-message",async (message)=>{
-        console.log(message);
         //socket.broadcast.emit("receive-message",message);//to all other sockets except the sender
 
-        const usrContacts= await Contact.findOne({userID:socket.user.id});//getting all the contacts of that user
+        const usrContacts= await Contact.findOne({userID:socket.user.id}).populate('Contacts.conversationID');//getting all the contacts of that user
 
-        const existingContact= usrContacts.Contacts.find(contactDoc=>contactDoc.contact.toString()===message.receiver.toString())//normal JS function
-        if(existingContact){
+        const existingContact= usrContacts.Contacts.find(contactDoc=>contactDoc.contactID.toString()===message.receiver.toString())//normal JS function
+        /*if(existingContact){
             existingContact.messages.push(message);//existingContact gotten from .find method is actually a reference and the changes made to it and saved will be reflected in the mongoDB database if the original object queried from mongoDB is saved using .save()
         }else{
+        }*/
+
+        //contact will always exist and so does the conversation
+        const newMessage = await new Message({
+            sender:message.sender,
+            receiver:message.receiver,
+            content:message.content,
+        }).save();
+        const convo = existingContact.conversationID;//since conversationID is ref, we need to first do this, to push the newMessage._id inside the actual conversation model
+        convo.messages.push(newMessage._id);
+        await convo.save();//since no change is being done to the usrContacts , rather new message is being added to the Conversation Document , hence we need to save that,ref to the conversation remains same
+        //await usrContacts.save();
+
+
+
+        if(newMessage.receiver.toString()!=newMessage.sender.toString()){//just message.receiver !== message.sender works but newMessage.receiver!==newMessage.sender doesnt work, since they are object references and you need to add .toString() if you want to really compare them
+
+            socket.emit("receive-message",newMessage);//sending message to the socket that sent the message
+            //incase the user sends message to themselves
+            io.to(socketIDMap[message.receiver]).emit("receive-message",newMessage);//sending message to the socket specified by the sender
+        }else{
+
+            console.log("hate this")
+            io.to(socketIDMap[message.receiver]).emit("receive-message",newMessage);//sending message to the socket specified by the sender
         }
-        await usrContacts.save();
-
-
-
-        io.to(socketIDMap[message.receiver]).emit("receive-message",message);//sending message to the socket specified by the sender
-        socket.emit("receive-message",message);//sending message to the socket that sent the message
     })
 
     //when socket disconnects, delete it form the map

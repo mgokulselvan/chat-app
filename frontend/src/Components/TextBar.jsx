@@ -6,19 +6,22 @@ import { userContext } from "../utils/ContextsProvider.jsx";
 export default function TextBar(){
     const messageRef = useRef(null);
 
-    const { socketRef,userRef }=useContext(userContext);
+    const { socketRef,userRef, selectedContact }=useContext(userContext);
 
     async function sendMessage(){
 
         const content = messageRef.current.value;
         const sender = socketRef.current.usrID; // or userRef.current.id
-        const receiver = "68e373db7534c760ba1c55d3"; //use some user
-        const message = { content : content, sender : sender,
-            receiver : receiver
+        const receiver = selectedContact; //id of the user according to DB
+        const message = { 
+            content : content,
+            sender : sender,
+            receiver : receiver 
         }
         socketRef.current.emit("send-message",message);
         //dont need to convert it to JSON, websockets do that under the hood unlike in http requests where we need to send JSON strings
 
+        messageRef.current.value = "";
     }
 
     return(

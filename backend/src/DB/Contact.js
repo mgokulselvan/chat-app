@@ -6,7 +6,8 @@ const ContactSchema=new Schema({
     userID:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"User",
-        required:true
+        required:true,
+        unique:true
     },
 
     Contacts:{ 
@@ -23,7 +24,7 @@ const ContactSchema=new Schema({
                 contactID:{
                     type:mongoose.Schema.Types.ObjectId,
                     ref:"User",
-                    required:true
+                    required:true,
                 },
 
                 conversationID:{

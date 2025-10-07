@@ -52,7 +52,7 @@ export default function Home(){
 
             return ()=>{
                 socketRef.current?.disconnect();
-                socketRef.current?.off("receive-message",handleReceive);
+                socketRef.current?.off("receive-message",handleReceive);//not really needed as the socket itself has disconnected,but it is fine
             }
         },
         []//Runs only once on mount, and not during any rerenders
