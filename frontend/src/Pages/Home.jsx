@@ -8,7 +8,7 @@ import SelectNewUser from "../Components/SelectNewUser.jsx";
 
 export default function Home(){
 
-    const [contactWinOpen,setContactWinOpen] = useState(true);
+    const [contactWinOpen,setContactWinOpen] = useState(false);
 
     const { myInfoRef, socketRef,messages, setMessages } = useContext(userContext);
 
@@ -30,22 +30,21 @@ export default function Home(){
                 credentials:"include"
             })
             .then(
-
                 async (usrData)=>{
-                myInfoRef.current = await usrData.json();
 
-                //connecting to socket with custom ID called usrID, same as the id in mongoDB
-                socketRef.current = io("http://localhost:3000",{auth:{usrID:myInfoRef.current.id},withCredentials:true});
+                    myInfoRef.current = await usrData.json();
+
+                    //connecting to socket with custom ID called usrID, same as the id in mongoDB
+                    socketRef.current = io("http://localhost:3000",{auth:{usrID:myInfoRef.current.id},withCredentials:true});
                     socketRef.current.usrID=myInfoRef.current.id;
 
-                socketRef.current.on("connect",()=>{console.log("Connected",socketRef.current.id)})//cant get usrID using socket in frontend
+                    socketRef.current.on("connect",()=>{console.log("Connected",socketRef.current.id)})//cant get usrID using socket in frontend
 
 
-                socketRef.current.on("receive-message",handleReceive);
+                    socketRef.current.on("receive-message",handleReceive);
 
-            }
+                }
             ).catch(
-
                 (err)=>{
                     console.log("Error fetching user data",err)
                 }
@@ -64,7 +63,7 @@ export default function Home(){
     return(
         <div className="flex flex-row max-w-screen overflow-x-clip ">{/*Covers the entire Home*/}
             <Sidebar/>
-            {contactWinOpen?<SelectNewUser setContactWinOpen={setContactWinOpen}/> : <ContactList setContactWinOpen={setContactWinOpen} />}
+            {contactWinOpen?<SelectNewUser setContactWinOpen={setContactWinOpen}/> : <ContactList setContactWinOpen={ setContactWinOpen } />}
             <MessageArea/>
         </div>
     );

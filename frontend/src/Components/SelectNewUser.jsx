@@ -14,22 +14,7 @@ export default function SelectNewUser({setContactWinOpen}){
             method:"PUT",
             credentials:"include"
         })
-        if(res.ok){
-            const response = await fetch(`http://localhost:3000/api/fetchContacts`,{
-                method:"GET",
-                credentials:"include"
-            })
-
-            if(response.ok){
-                const data = await response.JSON();
-                setMyContacts(
-                    (prevContacts)=>{
-                        return [...prevContacts,data.contact]
-                    }
-                )
-            }
-        }
-            setContactWinOpen(false);
+        setContactWinOpen(false);
     }
 
     return(
