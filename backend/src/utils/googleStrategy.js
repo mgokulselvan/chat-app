@@ -5,7 +5,8 @@ require('dotenv').config();
 
 const googleClientID=process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret=process.env.GOOGLE_CLIENT_SECRET;
-const googleCallbackURL=process.env.GOOGLE_CALLBACK_URL;
+const backendURL= process.env.BACKEND_URL;
+const googleCallbackURL=`${backendURL}/auth/google/redirect`;
 
 
 passport.use(new googleStrategy({

@@ -5,12 +5,13 @@ import {userContext} from "../utils/ContextsProvider.jsx";
 
 export default function SelectNewUser({setContactWinOpen}){
 
+    const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
     const [contactEmail,setContactEmail] = useState('');
     const {setMyContacts} = useContext(userContext);
 
     async function addNewUser(){
 
-        const res = await fetch(`http://localhost:3000/api/addNewContact/${contactEmail}`,{
+        const res = await fetch(`${BACKEND_URL}/api/addNewContact/${contactEmail}`,{
             method:"PUT",
             credentials:"include"
         })

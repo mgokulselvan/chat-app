@@ -10,6 +10,7 @@ export default function Home(){
 
     //to decide if the window used to add new contact should be open or not
     const [contactWinOpen,setContactWinOpen] = useState(false);
+    const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
 
     const { myInfoRef, socketRef,messages, setMessages } = useContext(userContext);
 
@@ -28,7 +29,7 @@ export default function Home(){
         ()=>{
 
             //get the credentials of the current user to store in the ref and the current socket object
-            fetch('http://localhost:3000/api/me',{
+            fetch(`${BACKEND_URL}/api/me`,{
                 method:"GET",
                 credentials:"include"
             })
@@ -38,7 +39,7 @@ export default function Home(){
                     myInfoRef.current = await usrData.json();
 
                     //connecting to socket with custom ID called usrID, same as the id in mongoDB
-                    socketRef.current = io("http://localhost:3000",{auth:{usrID:myInfoRef.current.id},withCredentials:true});
+                    socketRef.current = io(BACKEND_URL,{auth:{usrID:myInfoRef.current.id},withCredentials:true});
                     //mounting only the user name to the socket object
                     socketRef.current.usrID=myInfoRef.current.id;
 

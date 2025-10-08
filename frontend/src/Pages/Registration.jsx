@@ -16,7 +16,7 @@ function handleSubmit(e){
     e.preventDefault();
     const formData=new FormData(e.target);
     if(formData.get('otp')){
-        fetch(`http://localhost:3000/auth/verifyotp`,
+        fetch(`${BACKEND_URL}/auth/verifyotp`,
             {
                 method:'POST',
                 credentials:'include',
@@ -37,7 +37,7 @@ function handleSubmit(e){
 
     }else{
 
-    fetch(`http://localhost:3000/auth/signup`,
+    fetch(`${BACKEND_URL}/auth/signup`,
         {
             method:'POST',
             credentials:'include',

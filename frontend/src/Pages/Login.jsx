@@ -18,7 +18,7 @@ function handleSubmit(e){
 
     //so that we can use .get
     const formData=new FormData(e.target);
-    fetch(`http://localhost:3000/auth/login`,
+    fetch(`${BACKEND_URL}/auth/login`,
         {
             method:'POST',
             credentials:'include',

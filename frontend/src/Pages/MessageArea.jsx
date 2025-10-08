@@ -6,12 +6,13 @@ import {userContext} from "../utils/ContextsProvider.jsx";
 
 export default function MessageArea(){
     const {messages,setMessages, selectedContact} = useContext(userContext);
+    const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
 
     useEffect(()=>{
 
         //whenever this component is loaded, fetch all the messages of the user with the selected contacts 
         if(selectedContact){
-            fetch(`http://localhost:3000/api/fetchMessages/${selectedContact._id}`,
+            fetch(`${BACKEND_URL}/api/fetchMessages/${selectedContact._id}`,
                 {
                     method:"GET",
                     credentials:"include"

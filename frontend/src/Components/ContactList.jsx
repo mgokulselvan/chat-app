@@ -7,10 +7,11 @@ export default function ContactList({setContactWinOpen}){
     
     const {myContacts, setMyContacts}=useContext(userContext);
 
+    const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
     useEffect(()=>{
 
         //fetch the contacts each time this component mounts
-        fetch('http://localhost:3000/api/fetchContacts',{
+        fetch(`${BACKEND_URL}/api/fetchContacts`,{
             method:"GET",
             credentials:"include"
         }).then(async (data)=>{

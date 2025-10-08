@@ -14,6 +14,8 @@ const utilRoutes=require('./Routes/utils.js');
 //to access all data in environment variable
 require('dotenv').config();
 
+const frontendURL = process.env.FRONTEND_URL;
+
 const app=express();
 //Making a http server using the express app
 const server=http.createServer(app);
@@ -21,7 +23,7 @@ const server=http.createServer(app);
 const io=new socketio.Server(server,
     {
         cors:{
-            origin:"http://localhost:5173",
+            origin:frontendURL,
             methods:["GET","POST"],
             credentials:true
         }
@@ -30,7 +32,7 @@ const io=new socketio.Server(server,
 
 
 //cross origin resource sharing, for sharing cookies/headers etc, because frontend is on different port
-app.use(cors({origin:"http://localhost:5173",credentials:true}));
+app.use(cors({origin:frontendURL,credentials:true}));
 //parse cookie to an object and mount it to request object
 app.use(cookieParser());
 //parse json to js object and mount it to request object

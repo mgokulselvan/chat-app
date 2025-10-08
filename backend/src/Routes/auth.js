@@ -11,7 +11,7 @@ const verifyOTP=require('../utils/verifyOTP.js');
 
 require('../utils/googleStrategy.js');
 
-const FRONTEND_PORT=process.env.FRONTEND_PORT;
+const frontendURL=process.env.FRONTEND_URL;
 
 
 router.post('/signup',signup,sendOTP);
@@ -25,7 +25,7 @@ router.post('/login',login,sendJWT,(req,res)=>{
 router.get('/google',passport.authenticate('google',{scope:['profile','email']}));
 
 router.get('/google/redirect',passport.authenticate('google',{session:false}),sendJWT,(req,res)=>{
-    res.status(200).redirect("http://localhost:5173/home");
+    res.status(200).redirect(`${frontendURL}/home`);
 });
 
 router.post('/logout',logout);

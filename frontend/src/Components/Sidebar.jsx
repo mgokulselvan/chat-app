@@ -9,9 +9,10 @@ export default function Sidebar(){
 
     const {myInfoRef} = useContext(userContext);
     const navigate=useNavigate();
+    const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
 
     function logout(){
-        fetch("http://localhost:3000/auth/logout",
+        fetch(`${BACKEND_URL}/auth/logout`,
             {
                 method:"POST",
                 credentials:"include",
