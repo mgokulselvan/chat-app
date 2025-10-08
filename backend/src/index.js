@@ -63,9 +63,9 @@ io.on("connection",(socket)=>{
     //map the userID(that we set,corresponding to the ID in the database) to the socketID for each connection
     socketIDMap[socket.user.id]=socket.id;
 
-    console.log(socket.id);//this changes every time
+    //console.log(socket.id);//this changes every time
 
-    console.log(socket.handshake.auth.usrID);//this is the ID set by client side
+    //console.log(socket.handshake.auth.usrID);//this is the ID set by client side
 
     //Making a Contact list if it already doesnt exist
     Contact.findOne({userID:socket.user.id}).
@@ -114,7 +114,7 @@ io.on("connection",(socket)=>{
             io.to(socketIDMap[message.receiver]).emit("receive-message",newMessage);//sending message to the socket specified by the sender
         }else{
 
-            console.log("hate this")
+            //console.log("hate this")
             io.to(socketIDMap[message.receiver]).emit("receive-message",newMessage);//sending message to the socket specified by the sender
         }
     })
