@@ -9,6 +9,7 @@ export default function MessageArea(){
 
     useEffect(()=>{
 
+        //whenever this component is loaded, fetch all the messages of the user with the selected contacts 
         if(selectedContact){
             fetch(`http://localhost:3000/api/fetchMessages/${selectedContact._id}`,
                 {

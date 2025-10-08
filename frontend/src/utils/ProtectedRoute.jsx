@@ -28,7 +28,11 @@ export default function ProtectedRoute({children}){
     },[]);
 
     if(loading){
-        return(<h1>Loading</h1>);
+        return(
+            <div className=" w-full h-full flex justify-center items-center">
+                <span className="loading loading-bars loading-xl "></span>
+            </div>
+        );
     }else{
 
         return(

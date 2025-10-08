@@ -21,6 +21,7 @@ export default function TextBar(){
         socketRef.current.emit("send-message",message);
         //dont need to convert it to JSON, websockets do that under the hood unlike in http requests where we need to send JSON strings
 
+        //empty the text bar
         messageRef.current.value = "";
     }
 

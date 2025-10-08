@@ -16,7 +16,7 @@ export function App(){
     const [isAuthorised,setIsAuthorised]=useState(false);
 
     return(
-        <div className="relative">
+        <div className="relative h-screen w-screen">
             <authContext.Provider value={{isAuthorised,setIsAuthorised}}>
                 <ContextsProvider>
                     <BrowserRouter>

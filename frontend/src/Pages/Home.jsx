@@ -8,10 +8,12 @@ import SelectNewUser from "../Components/SelectNewUser.jsx";
 
 export default function Home(){
 
+    //to decide if the window used to add new contact should be open or not
     const [contactWinOpen,setContactWinOpen] = useState(false);
 
     const { myInfoRef, socketRef,messages, setMessages } = useContext(userContext);
 
+    //add the incoming messages to the state
     function handleReceive(message){
 
         setMessages(
@@ -25,6 +27,7 @@ export default function Home(){
     useEffect(
         ()=>{
 
+            //get the credentials of the current user to store in the ref and the current socket object
             fetch('http://localhost:3000/api/me',{
                 method:"GET",
                 credentials:"include"
@@ -36,6 +39,7 @@ export default function Home(){
 
                     //connecting to socket with custom ID called usrID, same as the id in mongoDB
                     socketRef.current = io("http://localhost:3000",{auth:{usrID:myInfoRef.current.id},withCredentials:true});
+                    //mounting only the user name to the socket object
                     socketRef.current.usrID=myInfoRef.current.id;
 
                     //nothing is being done on connect

@@ -8,7 +8,7 @@ export default function ListItem({user}){
 
     return(
 
-        <div className="bg-blue-300 hover:bg-blue-400 h-16 max-h-16border border-gray-400 rounded-md flex flex-row items-center p-3 m-1 flex-0 cursor-pointer" onClick={()=>{setSelectedContact( user)}} >
+        <div className={`${selectedContact?._id===user?._id? "bg-blue-900":"bg-blue-300 hover:bg-blue-400"} h-16 max-h-16border border-gray-400 rounded-md flex flex-row items-center p-3 m-1 flex-0 cursor-pointer`} onClick={()=>{setSelectedContact( user)}} >
 
         {/*the other user's profile*/}
             <Avatar initials = {user?.username[0]}/>

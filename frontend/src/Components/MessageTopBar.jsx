@@ -7,10 +7,14 @@ export default function MessageTopBar(){
 
     const {selectedContact} = useContext(userContext);
     return(
-        <div className="navbar flex bg-base-100 shadow-sm justify-between px-3 items-center ">
+        <div className="navbar flex bg-base-100 shadow-sm justify-between px-6 items-center ">
 
         {/*the other user's profile*/}
             <Avatar initials={selectedContact ?selectedContact.username[0]:'-'}/>
+            <fieldset className="fieldset">
+                <legend className="fieldset-legend">{selectedContact?.username}</legend>
+                <p className="label">{selectedContact?.email}</p>
+            </fieldset>
 
         {/*settings for that chat
             <button className="btn btn-square btn-ghost">

@@ -9,6 +9,7 @@ export default function ContactList({setContactWinOpen}){
 
     useEffect(()=>{
 
+        //fetch the contacts each time this component mounts
         fetch('http://localhost:3000/api/fetchContacts',{
             method:"GET",
             credentials:"include"
