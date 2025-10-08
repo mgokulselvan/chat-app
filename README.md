@@ -19,5 +19,5 @@ A real-time peer-to-peer chat platform built using the MERN stack, Socket.IO, an
 
 1. Clone repository  
    ```bash
-   git clone https://github.com/mgokulselvan006/Chat-App.git
+   git clone https://github.com/mgokulselvan/Chat-App.git
    cd Chat-App
