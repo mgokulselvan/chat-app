@@ -1,4 +1,8 @@
-async function addNewContact(req,res)=>{
+const User = require('../DB/User.js');
+const Contact = require('../DB/Contact.js');
+const Conversation = require('../DB/Conversation.js');
+
+async function addNewContact(req,res){
 
     try{
         //finding if the user to be added exists in the database(has made an account)

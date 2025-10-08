@@ -1,4 +1,7 @@
-async function fetchMessages(req,res)=>{
+const Contact = require('../DB/Contact.js');
+const Conversation = require('../DB/Conversation.js');
+
+async function fetchMessages(req,res){
 
     try{
 

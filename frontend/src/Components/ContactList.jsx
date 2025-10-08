@@ -26,7 +26,7 @@ export default function ContactList({setContactWinOpen}){
             <Navbar/>
 
             {
-                myContacts.map((contact)=>{
+                myContacts?.map((contact)=>{
                     return <ListItem key={contact._id} user={contact.contactID} />
                 })
             }

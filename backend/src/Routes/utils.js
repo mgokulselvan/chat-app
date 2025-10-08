@@ -1,8 +1,5 @@
 const router = require('express').Router();
 const verifyJWT=require('../utils/verifyJWT.js');
-const User = require('../DB/User.js');
-const Contact = require('../DB/Contact.js');
-const Conversation = require('../DB/Conversation.js');
 const sendUserDetails = require('../Controllers/sendUserDetails.js');
 const addNewContact = require('../Controllers/addNewContact.js');
 const fetchContacts = require('../Controllers/fetchContacts.js');

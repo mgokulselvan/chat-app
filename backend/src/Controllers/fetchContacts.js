@@ -1,4 +1,6 @@
-async function fetchContacts(req,res)=>{
+const Contact = require('../DB/Contact.js');
+
+async function fetchContacts(req,res){
 
     try{
         //const Contacts = await Contact.findOne({userID:req.user.id},{'Contacts.contact':1})
