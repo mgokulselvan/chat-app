@@ -5,6 +5,7 @@ import {BrowserRouter,Route,Routes} from 'react-router-dom';
 import ProtectedRoute from "./utils/ProtectedRoute.jsx";
 import RedirectRoute from "./utils/RedirectRoute.jsx";
 import ContextsProvider from "./utils/ContextsProvider.jsx";
+import {Navigate} from 'react-router-dom';
 
 import {createContext,useState} from 'react';
 
@@ -21,8 +22,10 @@ export function App(){
                 <ContextsProvider>
                     <BrowserRouter>
                         <Routes>
+
+                            <Route path="/" element=<Navigate to="/login" replace /> />
         
-                            <Route path="/login" index element=<RedirectRoute><Login/></RedirectRoute>/>
+                            <Route path="/login" element=<RedirectRoute><Login/></RedirectRoute>/>
 
                             <Route path="/signup" element=<RedirectRoute><Registration/></RedirectRoute>/>
 

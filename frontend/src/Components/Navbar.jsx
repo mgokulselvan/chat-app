@@ -6,7 +6,7 @@ export default function Navbar(){
             
             {/*app logo*/}
                 <div className="flex-1">
-                    <a className="btn btn-ghost text-xl">Chit-Chat</a>
+                    <a className="btn btn-ghost text-xl">ChatX</a>
                 </div>
 
         </div>
