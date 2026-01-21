@@ -33,7 +33,8 @@ passport.use(new googleStrategy({
             const newUser= new User({
                 googleID:profile.id,
                 email:profile.emails[0].value,
-                username:profile.displayName
+                username:profile.displayName,
+                verified:true
             })
             const savedUser=await newUser.save();
             done(null,savedUser);
