@@ -1,12 +1,12 @@
 # MERN P2P Chat Application
 
-A real-time peer-to-peer chat platform built using the MERN stack, Socket.IO, and JWT authentication. It supports multiple authentication methods, including Google OAuth, email/password, and OTP via Mailjet.
+A real-time peer-to-peer chat platform built using the MERN stack, Socket.IO, and JWT authentication. It supports multiple authentication methods, including Google OAuth, email/password, and OTP via Nodemailer.
 
 ## 🚀 Features
 - Real-time 1-to-1 messaging using Socket.IO  
 - Google OAuth login via Passport.js  
 - Email/password signup and login with bcrypt  
-- Email OTP login using Mailjet  
+- Email OTP login using Nodemailer  
 - JWT-based authorization  
 - MongoDB for data persistence  
 
