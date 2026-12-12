@@ -2,6 +2,8 @@ const crypto=require('crypto');
 const bcrypt=require('bcrypt');
 const User=require('../DB/User.js');
 const nodemailer =require('nodemailer');
+const redis_client = require('../DB/RedisClient.js');
+const JWT=require('jsonwebtoken');
 
 async function sendOTP(req,res){
 
@@ -13,6 +15,8 @@ async function sendOTP(req,res){
 		},
 	});
 
+	let user=req.user;
+
 	try{
 		//generating OTP
 		const OTP=crypto.randomInt(0,99999);
@@ -23,21 +27,15 @@ async function sendOTP(req,res){
 		//hashing the OTP before saving it in DB
 		const hashedOTP= await bcrypt.hash(OTPstr,10);
 
-		//searching for the user to save the OTP in 
-		const newUser=await User.findOne({_id:req.user._id});
-		newUser.OTP={
-			hashedOTP:hashedOTP,
-			createdAt:Date.now()
-		}
-		const savedUser=await newUser.save();
-
+		user.hashedOTP = hashedOTP;
 		//sending Mail(For OTP)
+		await redis_client.set(user.email, JSON.stringify(user),{EX: 300});
 
 		const message = {
 			from:process.env.GOOGLE_GMAIL_ADDRESS,
-			to:`${savedUser.email}`,
+			to:`${user.email}`,
 			subject: "Your One Time Password(OTP)",
-			text: `Hello ${savedUser.username},
+			text: `Hello ${user.username},
 Your One Time Password for signing up is: ${OTPstr}
 Do not share this code with anyone.
 
@@ -52,14 +50,32 @@ If you did not request this OTP, please ignore this message.`,
 		const info = await transporter.sendMail(message);
 
 		//it can send lot of messages, so this is one way to check if it was success, also we are only sending one message instead of many
-		if(info.accepted.length==0){
-			throw new Error("Error while sending OTP")
+
+		if (!info.accepted.includes(user.email)) {
+			await redis_client.del(user.email);
+			throw new Error("Error while sending OTP");
 		}
+		let payload={
+			email:user.email,
+			purpose:"otp-verification"
+		};
+
+		const JWT_SECRET=process.env.JWT_SECRET;
+        const token=JWT.sign(payload,JWT_SECRET,{expiresIn:"5m"});
+        //storing the JWT token in the token cookie 
+        res.cookie("token",token,{
+            httpOnly:true,
+            secure:false,
+            maxAge:5*60*1000,
+            sameSite:'lax'
+        })
 
 		res.status(200).json({message:"OTP sent"});
+		return;
 
 	}catch(err){
 		console.log(`Error while sending OTP ${err}`);
+		await redis_client.del(user.email);
 		res.status(500).json({message:"Internal Server Error"});
 	}
 }

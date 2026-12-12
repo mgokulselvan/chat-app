@@ -1,6 +1,6 @@
 const bcrypt = require('bcrypt');
 const User = require('../DB/User.js');
-
+const redis_client = require('../DB/RedisClient.js')
 
 async function signup(req,res,next){
 
@@ -13,28 +13,24 @@ async function signup(req,res,next){
         //searching if user already exists in db
         const user=await User.findOne({email});
         if(user){
-            if(user.verified){
-                res.status(400).json({message:"User already exists"});
-            }else{
-                await User.deleteOne({_id:user._id});
-                res.status(400).json({message:"User isnt verified,please signIn again"})
-            }
+			res.status(400).json({message:"User already exists"});
         }else{
+			if(await redis_client.get(email)!=null){
+				res.status(400).json({message:"OTP Already sent"});
+			}
 
             //creating new user
             //hashing the password
-            const hashedpass=await bcrypt.hash(password,10);
+            const hashedPass=await bcrypt.hash(password,10);
             //creating new user
-            const newUser= new User({
-                email,
-                username,
-                password:hashedpass,
-                verified:false
-            })
-            //saving user to db
-            const savedUser=await newUser.save();
             //mounting the user to the request object
-            req.user=savedUser;
+
+			const user={
+				email:email,
+				username:username,
+				hashedPass:hashedPass,
+			}
+            req.user=user;
             next();
         }
     }catch(err){

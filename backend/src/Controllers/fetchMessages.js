@@ -1,19 +1,20 @@
-const Contact = require('../DB/Contact.js');
 const Conversation = require('../DB/Conversation.js');
+const User = require('../DB/User.js');
 
 async function fetchMessages(req,res){
 
     try{
 
-        //fetching data from teh url
-        const contactID=req.params.contactID;
+        //fetching data from the url
+		const contactUserID=req.params.contactUserID;
 
         //finding all the contacts of the user
-        const contactDoc = await Contact.findOne({userID:req.user.id})
+		const user = await User.findById(req.user.id);
+		const contacts = user.contacts;
 
         //finding the specific contact
-        const requestedContact=contactDoc.Contacts.find((contact)=>{
-            return contact.contactID.toString()===contactID
+        const requestedContact=contacts.find((contact)=>{
+            return contact.userID.toString()===contactUserID
         })
 
         //finding the conversation document that contains all the messages

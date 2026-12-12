@@ -1,5 +1,4 @@
 const User = require('../DB/User.js');
-const Contact = require('../DB/Contact.js');
 const Conversation = require('../DB/Conversation.js');
 
 async function addNewContact(req,res){
@@ -10,37 +9,38 @@ async function addNewContact(req,res){
         if(!newContactUser){
             return res.status(400).json({message:"User does not exist"});
         }
-
-
-        //getting the current user's contacts to add the new contact
-        const usrContacts= await Contact.findOne({userID:req.user.id});//getting all the contacts of that user
-
         //getting the other user's contacts to add the new contact
-        const newUsrContacts = await Contact.findOne({userID:newContactUser._id})
+		const otherUserContacts = newContactUser.contacts;
 
-        const existingContact= usrContacts.Contacts.find(contactDoc=>contactDoc.contactID.toString()===newContactUser._id.toString())//normal JS function
+		//current user
+		const user = await User.findById(req.user.id);
+		const userContacts = user.contacts;
+
+        const isexistingContact= userContacts.find(contactDoc=>contactDoc.userID.toString()===newContactUser._id.toString())//normal JS function
         //if the current user doesnt have that contact,neither will the other one, as we create the contacts for both at a time
-        if(!existingContact){
+        if(!isexistingContact){
 
             const newConvo = await new Conversation({messages:[]}).save();
 
-            usrContacts.Contacts.push(
+            userContacts.push(
                 {
-                    contactID:newContactUser._id,
+					userID:newContactUser._id,
                     conversationID:newConvo._id
                 }
             )
-            await usrContacts.save();
+			user.contacts = userContacts;
+			await user.save();
 
-            //if the user is adding themselves as a contact
-            if(newUsrContacts.userID.toString()!==usrContacts.userID.toString()){//have to use .toString() to compare two object ID, or else it doesnt compare properly
-                newUsrContacts.Contacts.push(
+            //proceed through this section only if the  user is not adding themselves as a contact
+            if(newContactUser._id.toString()!==user._id.toString()){//have to use .toString() to compare two object ID, or else it doesnt compare properly
+                otherUserContacts.push(
                     {
-                        contactID:req.user.id,
+						userID:user._id,
                         conversationID:newConvo._id
                     }
                 )
-                await newUsrContacts.save();
+				newContactUser.contacts = otherUserContacts;
+                await newContactUser.save();
             }
 
             res.status(200).json({message:"Contact Added successfully"})

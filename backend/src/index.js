@@ -4,9 +4,10 @@ const cookieParser=require('cookie-parser');
 const socketio=require('socket.io');
 const http=require('http');
 const verifyJWTInSocket=require('./utils/verifyJWTInSocket.js');
-const Contact = require("./DB/Contact.js");
 const User = require("./DB/User.js");
 const Message = require("./DB/Message.js");
+const redis_client = require('./DB/RedisClient.js')
+const Conversation = require('./DB/Conversation.js')
 
 const authRoutes=require('./Routes/auth.js');
 const utilRoutes=require('./Routes/utils.js');
@@ -68,6 +69,10 @@ io.on("connection",(socket)=>{
     //console.log(socket.handshake.auth.usrID);//this is the ID set by client side
 
     //Making a Contact list if it already doesnt exist
+	//UPDATE:
+	//not required,
+	//Contact list is now made while creating the user 
+	/*
     Contact.findOne({userID:socket.user.id}).
         then((existing)=>{
             if(!existing){
@@ -76,6 +81,7 @@ io.on("connection",(socket)=>{
                 }).save();
             }
         })
+	*/
 /*
     socket.on("add-contact",async (data)=>{
 
@@ -86,9 +92,12 @@ io.on("connection",(socket)=>{
     socket.on("send-message",async (message)=>{
         //socket.broadcast.emit("receive-message",message);//to all other sockets except the sender
 
-        const usrContacts= await Contact.findOne({userID:socket.user.id}).populate('Contacts.conversationID');//getting all the contacts of that user
+		const user = await User.findById(socket.user.id).populate('contacts.conversationID');
+		//all contacts of the user
+		const contacts = user.contacts;
+		const existingContact = await contacts.find(contact=>contact.userID.toString()===message.receiver.toString());
 
-        const existingContact= usrContacts.Contacts.find(contactDoc=>contactDoc.contactID.toString()===message.receiver.toString())//normal JS function
+        //const existingContact= usrContacts.Contacts.find(contactDoc=>contactDoc.contactID.toString()===message.receiver.toString())//normal JS function
         /*if(existingContact){
             existingContact.messages.push(message);//existingContact gotten from .find method is actually a reference and the changes made to it and saved will be reflected in the mongoDB database if the original object queried from mongoDB is saved using .save()
         }else{
@@ -100,7 +109,7 @@ io.on("connection",(socket)=>{
             receiver:message.receiver,
             content:message.content,
         }).save();
-        const convo = existingContact.conversationID;//since conversationID is ref, we need to first do this, to push the newMessage._id inside the actual conversation model
+        const convo =await Conversation.findById(existingContact.conversationID);//since conversationID is ref, we need to first do this, to push the newMessage._id inside the actual conversation model
         convo.messages.push(newMessage._id);
         await convo.save();//since no change is being done to the usrContacts , rather new message is being added to the Conversation Document , hence we need to save that,ref to the conversation remains same
         //await usrContacts.save();
@@ -129,9 +138,11 @@ io.on("connection",(socket)=>{
 
 //exposing the server to a port
 const PORT=process.env.PORT;
-server.listen(PORT,()=>{
+server.listen(PORT,async function(){
     console.log(`Server running on port ${PORT}`);
 
     //establishing connection with the database
-    require('./DB/connection.js');
+    require('./DB/MongoConnect.js');
+	await redis_client.connect();
+
 })

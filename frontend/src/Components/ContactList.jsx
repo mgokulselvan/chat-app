@@ -27,7 +27,7 @@ export default function ContactList({setContactWinOpen}){
 
             {
                 myContacts?.map((contact)=>{
-                    return <ListItem key={contact._id} user={contact.contactID} />
+                    return <ListItem key={contact.conversationID} user={contact.userID} />
                 })
             }
             <div className="tooltip tooltip-left absolute bottom-3 right-3" data-tip="New Contact">

@@ -12,7 +12,7 @@ router.put('/addNewContact/:email',verifyJWT,addNewContact);
 
 router.get('/fetchContacts',verifyJWT,fetchContacts);
 
-router.get('/fetchMessages/:contactID',verifyJWT,fetchMessages);
+router.get('/fetchMessages/:contactUserID',verifyJWT,fetchMessages);
 
 
 module.exports = router;

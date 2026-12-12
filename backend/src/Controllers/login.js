@@ -15,17 +15,13 @@ async function login(req,res,next){
             //if user has signed in with google
             res.status(400).json({message:"User has signed in with google"});
         }else{
-            if(!user.verified){
-                await User.deleteOne({_id:user._id});
-                res.status(400).json({message:"User hasnt been verified please signIn again"})
-            }
             //verifing password
             const verifiedPass=await bcrypt.compare(password,user.password);
             if(verifiedPass){
                 req.user=user;
                 next();
             }else{
-                res.status(400).json({message:"Incorrect Password"});
+                res.status(400).json({message:"Incorrect Email or Password"});
             }
         }
     }catch(err){
