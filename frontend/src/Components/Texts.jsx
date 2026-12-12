@@ -1,5 +1,5 @@
 import ChatBubble from "./ChatBubble.jsx";
-import {useContext,useRef,useEffect} from "react";
+import {useContext} from "react";
 import {userContext} from "../utils/ContextsProvider.jsx";
 
 export default function Texts(){

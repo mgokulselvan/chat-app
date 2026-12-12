@@ -1,3 +1,4 @@
+/* global require, module */
 // tailwind.config.js
 const {heroui} = require("@heroui/theme");
 

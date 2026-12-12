@@ -1,5 +1,4 @@
 import Avatar from "./Avatar.jsx";
-import hamburger from "../assets/hamburger.svg";
 import {useContext} from "react";
 import {userContext} from "../utils/ContextsProvider.jsx";
 

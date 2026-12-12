@@ -5,7 +5,7 @@ import {useContext, useEffect } from "react";
 import {userContext} from "../utils/ContextsProvider.jsx";
 
 export default function MessageArea(){
-    const {messages,setMessages, selectedContact} = useContext(userContext);
+    const {setMessages, selectedContact} = useContext(userContext);
     const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
 
     useEffect(()=>{

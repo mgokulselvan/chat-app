@@ -8,7 +8,6 @@ export default function Registration(){
 
 const navigate=useNavigate();
     const [isSecondStage,setIsSecondStage]=useState(false);
-  const [value, setValue] =useState("");
 function handleSubmit(e){
 
     const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;

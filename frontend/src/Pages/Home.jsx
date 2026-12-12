@@ -12,7 +12,7 @@ export default function Home(){
     const [contactWinOpen,setContactWinOpen] = useState(false);
     const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
 
-    const { myInfoRef, socketRef,messages, setMessages } = useContext(userContext);
+    const { myInfoRef, socketRef, setMessages } = useContext(userContext);
 
     //add the incoming messages to the state
     function handleReceive(message){

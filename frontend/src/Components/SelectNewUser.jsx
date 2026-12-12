@@ -1,17 +1,15 @@
 import Navbar from "./Navbar.jsx";
 import cross from "../assets/cross.svg";
-import {useState,useContext} from "react";
-import {userContext} from "../utils/ContextsProvider.jsx";
+import {useState} from "react";
 
 export default function SelectNewUser({setContactWinOpen}){
 
     const BACKEND_URL=import.meta.env.VITE_BACKEND_URL;
     const [contactEmail,setContactEmail] = useState('');
-    const {setMyContacts} = useContext(userContext);
 
     async function addNewUser(){
 
-        const res = await fetch(`${BACKEND_URL}/api/addNewContact/${contactEmail}`,{
+        await fetch(`${BACKEND_URL}/api/addNewContact/${contactEmail}`,{
             method:"PUT",
             credentials:"include"
         })

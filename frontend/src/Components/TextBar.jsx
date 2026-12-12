@@ -1,4 +1,3 @@
-import paperclip from "../assets/paperclip.svg";
 import sendButton from "../assets/sendButton.svg";
 import { useRef,useContext } from "react";
 import { userContext } from "../utils/ContextsProvider.jsx";
@@ -6,7 +5,7 @@ import { userContext } from "../utils/ContextsProvider.jsx";
 export default function TextBar(){
     const messageRef = useRef(null);
 
-    const { socketRef,userRef, selectedContact }=useContext(userContext);
+    const { socketRef, selectedContact }=useContext(userContext);
 
     async function sendMessage(){
 
